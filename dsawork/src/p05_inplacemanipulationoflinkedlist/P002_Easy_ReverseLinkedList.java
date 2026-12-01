@@ -106,6 +106,27 @@ O(1)
 
     private static ListNode reverse(ListNode head) {
 
+        if(head == null) {
+            return null;
+        }
+
+        ListNode prev = null;
+        ListNode next = null;
+        ListNode current = head;
+
+        while( current != null) {
+
+            current = current.next;
+            current.next = prev;
+            prev = current;
+            current = next;
+
+        }
+
+        head = prev;
+
+        return head;
+
     }
 
     public static void main(String[] args) {
