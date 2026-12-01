@@ -116,11 +116,10 @@ O(1)
 
         while( current != null) {
 
-            current = current.next;
+            next = current.next;
             current.next = prev;
             prev = current;
             current = next;
-
         }
 
         head = prev;
