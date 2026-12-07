@@ -324,7 +324,48 @@ O(1)
      */
 
 
+    private static void swap(ListNode node1 , ListNode node2) {
+
+        int temp = node1.val;
+        node1.val = node2.val;
+        node2.val = temp;
+
+    }
+
     private static ListNode swapNodes(ListNode head, int k) {
+
+        if(head == null) {
+            return null;
+        }
+
+
+        ListNode front = null;
+        ListNode end = null;
+        ListNode current = head;
+
+        int count = 0;
+
+        while(current != null) {
+
+            count++;
+
+            if(end != null) {
+
+                end =  end.next;
+            }
+
+            if(count == k) {
+
+                front = current;
+                end = head;
+            }
+
+            current = current.next;
+        }
+
+        swap(front, end);
+
+        return head;
     }
 
     public static void main(String[] args) {
