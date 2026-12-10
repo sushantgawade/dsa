@@ -101,6 +101,26 @@ O(1)
 
 
     private static ListNode swapPairs(ListNode head) {
+
+        ListNode dummyNode = new ListNode(0);
+        dummyNode.next = head;
+        ListNode prevNode = dummyNode;
+
+        while( head != null && head.next != null) {
+
+            ListNode firstNode = head;
+            ListNode secondNode = head.next;
+
+            prevNode.next = secondNode;
+            firstNode.next = secondNode.next;
+            secondNode.next = firstNode;
+
+            prevNode = firstNode;
+
+            head = firstNode.next;
+        }
+
+        return dummyNode.next;
     }
 
     public static void main(String[] args) {
